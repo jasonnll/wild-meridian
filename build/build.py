@@ -99,7 +99,7 @@ for i in range(-20, 21):
 (out/"brand"/"truenote.svg").unlink()
 
 # ---------- pages ----------
-EMAIL = "hello@wildmeridianusa.com"
+EMAIL = "contact@wildmeridianusa.com"
 BASE = "https://wildmeridianusa.com"
 
 def page(path, title, desc, body, extra_head=""):
@@ -149,7 +149,7 @@ def page(path, title, desc, body, extra_head=""):
 '''
     (out/f"{path}.html").write_text(html)
 
-ORG = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Wild Meridian","legalName":"Wild Meridian, LLC","url":"https://wildmeridianusa.com","email":"hello@wildmeridianusa.com","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"}}</script>'
+ORG = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Wild Meridian","legalName":"Wild Meridian, LLC","url":"https://wildmeridianusa.com","email":"contact@wildmeridianusa.com","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"}}</script>'
 
 # To add an app: add an entry. Set "url" once its own site exists and the link appears.
 APPS = [
