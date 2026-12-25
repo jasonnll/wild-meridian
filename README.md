@@ -17,6 +17,6 @@ git add -A && git commit && git push   # Netlify redeploys from main
 ```
 
 ## Adding an app
-Add an entry to `APPS` in `build/build.py`. First Light is in the list with `hidden: True`; remove that flag to show it. Set `url` to link to the app's own site.
+Add an entry to `APPS` in `build/build.py`. Put its icon in `build/assets/` and name it in `icon`. Set `url` to link to the app's own site.
 
 Brand: Pine #26382E, Canvas #F0ECE2, Sandstone #A89A80, Red Clay #9D5038. Fonts: Manrope, Newsreader, IBM Plex Mono.

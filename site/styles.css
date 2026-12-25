@@ -42,20 +42,20 @@ em{font-style:italic}
 .section{padding:clamp(68px,9vw,132px) 0;border-top:1px solid var(--border)}
 .split{display:grid;grid-template-columns:1.3fr 1fr;gap:32px 64px;margin:22px 0 clamp(44px,5vw,72px);align-items:end}
 .split p+p{margin-top:16px}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px 40px}
+.apps{display:grid;gap:clamp(64px,8vw,112px)}
 .app img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
 .meta{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:22px}
 .status{color:var(--clay)}
 .tag{font-family:var(--serif);font-style:italic;font-size:22px;margin:8px 0 12px;color:var(--pine)}
 .app p:last-of-type{max-width:52ch}
 .app .more{margin-top:18px}
-@media(min-width:861px){.app:only-child{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}}
+@media(min-width:861px){.app{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}}
 .app img.icon{aspect-ratio:1;max-width:440px;width:100%;border-radius:22%;object-fit:cover;border:1px solid var(--border)}
 .tile{aspect-ratio:1;max-width:440px;width:100%;border-radius:22%;background:#1C1F1E;color:#F4F1EA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;border:1px solid var(--border)}
 .tn{font-weight:800;font-size:clamp(40px,6.4vw,76px);letter-spacing:-.035em;line-height:1}
 .tn i{font-style:normal;color:#FFB021}
 .tt{font-family:var(--mono);font-size:clamp(9px,1.1vw,12px);letter-spacing:.16em;text-transform:uppercase;color:#A7ADA9;white-space:nowrap}
-@media(min-width:861px){.app:only-child{grid-template-columns:minmax(0,440px) 1fr;gap:clamp(40px,7vw,104px)}}
+@media(min-width:861px){.app{grid-template-columns:minmax(0,440px) 1fr;gap:clamp(40px,7vw,104px)}}
 @media(max-width:860px){.tile,.app img.icon{margin:0 auto;display:block}}
 .about{background:var(--soft)}
 .values{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--sandstone)}

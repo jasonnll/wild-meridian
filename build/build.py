@@ -79,10 +79,6 @@ art.append('<path fill="#F0ECE2" d="M352 1000C392 952 476 946 458 912C444 888 39
 art.append('</svg>')
 (out/"brand"/"ridgeline.svg").write_text("".join(art))
 
-# First Light tile: sunrise
-(out/"brand"/"first-light.svg").write_text(
- '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2A45"/><stop offset=".5" stop-color="#A9505A"/><stop offset=".8" stop-color="#E58B55"/><stop offset="1" stop-color="#F5C27A"/></linearGradient></defs>'
- '<rect width="800" height="500" fill="url(#s)"/><circle cx="400" cy="380" r="105" fill="#FBE3B0"/><path d="M0 385L150 355L260 378L400 400L560 362L680 380L800 358V500H0Z" fill="#3A2733"/></svg>')
 # Tuner tile: needle gauge, charcoal and muted green
 ticks = []
 for i in range(-20, 21):
@@ -94,7 +90,6 @@ for i in range(-20, 21):
  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><rect width="800" height="500" fill="#202423"/>' + "".join(ticks) +
  '<line x1="400" y1="420" x2="400" y2="132" stroke="#C6CEBC" stroke-width="3"/><circle cx="400" cy="420" r="14" fill="#C6CEBC"/></svg>')
 
-(out/"brand"/"first-light.svg").unlink()  # not launching yet
 
 (out/"brand"/"truenote.svg").unlink()
 
@@ -153,18 +148,21 @@ ORG = '<script type="application/ld+json">{"@context":"https://schema.org","@typ
 
 # To add an app: add an entry. Set "url" once its own site exists and the link appears.
 APPS = [
- {"hidden": True, "name": "First Light", "art": "first-light.svg", "cat": "Lifestyle", "status": "In development", "tag": "A better way to begin.",
-  "desc": "An alarm and morning routine app that helps you wake up with intention, build better habits and make more of each day.", "url": "", "alt": "A sun rising over a dark horizon"},
  {"name": "TrueNote", "art": None, "cat": "Music", "status": "In development", "tag": "Tune. Practice. Create.",
-  "desc": "A musician’s toolkit in one app: a tuner for ten instruments, an idea recorder that finds the key and chords, songwriting, Nashville number charts, a chord library, a metronome and a stage mode for the gig.", "url": "https://gettruenote.com", "alt": ""},
+  "desc": "A musician’s toolkit in one app: a tuner for ten instruments, an idea recorder that finds the key and chords, songwriting, Nashville number charts, a chord library, a metronome and a stage mode for the gig.", "url": "https://gettruenote.com",
+  "icon": "truenote-icon.webp", "alt": "TrueNote app icon: a row of vertical bars forming a sound wave, with the center bar in mint green"},
+ {"name": "Bright &amp; Early", "art": None, "cat": "Health &amp; Fitness", "status": "In development", "tag": "For people who sleep through alarms.",
+  "desc": "An iPhone alarm that rings through Silent mode and Focus. Stop it without getting up and it rings again two minutes later. Walk 30 steps, scan something in another room or solve some math to end it, then build a streak of good mornings.", "url": "/bright-and-early/",
+  "icon": "bright-and-early-icon.jpg", "alt": "Bright &amp; Early app icon: an orange sun rising over a dark horizon"},
 ]
 import shutil
-shutil.copy('assets/truenote-icon.webp', out/'brand'/'truenote-icon.webp')
+for a in APPS:
+    shutil.copy(root/'assets'/a['icon'], out/'brand'/a['icon'])
 cards = ""
 for a in [x for x in APPS if not x.get("hidden")]:
     link = f'<a class="more" href="{a["url"]}" rel="noopener">Visit {a["name"]} <span aria-hidden="true">→</span></a>' if a["url"] else ""
     cards += f'''<article class="app">
-{('<img src="/brand/'+a["art"]+'" alt="'+a["alt"]+'" width="800" height="500" loading="lazy">') if a["art"] else '<img class="icon" src="/brand/truenote-icon.webp" alt="TrueNote app icon: a row of vertical bars forming a sound wave, with the center bar in mint green" width="440" height="440" loading="lazy">'}
+{('<img src="/brand/'+a["art"]+'" alt="'+a["alt"]+'" width="800" height="500" loading="lazy">') if a["art"] else '<img class="icon" src="/brand/'+a["icon"]+'" alt="'+a["alt"]+'" width="440" height="440" loading="lazy">'}
 <div><p class="meta"><span>{a["cat"]}</span><span class="status">{a["status"]}</span></p>
 <h3>{a["name"]}</h3>
 <p class="tag">{a["tag"]}</p>
@@ -279,20 +277,20 @@ em{font-style:italic}
 .section{padding:clamp(68px,9vw,132px) 0;border-top:1px solid var(--border)}
 .split{display:grid;grid-template-columns:1.3fr 1fr;gap:32px 64px;margin:22px 0 clamp(44px,5vw,72px);align-items:end}
 .split p+p{margin-top:16px}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px 40px}
+.apps{display:grid;gap:clamp(64px,8vw,112px)}
 .app img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
 .meta{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:22px}
 .status{color:var(--clay)}
 .tag{font-family:var(--serif);font-style:italic;font-size:22px;margin:8px 0 12px;color:var(--pine)}
 .app p:last-of-type{max-width:52ch}
 .app .more{margin-top:18px}
-@media(min-width:861px){.app:only-child{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}}
+@media(min-width:861px){.app{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}}
 .app img.icon{aspect-ratio:1;max-width:440px;width:100%;border-radius:22%;object-fit:cover;border:1px solid var(--border)}
 .tile{aspect-ratio:1;max-width:440px;width:100%;border-radius:22%;background:#1C1F1E;color:#F4F1EA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;border:1px solid var(--border)}
 .tn{font-weight:800;font-size:clamp(40px,6.4vw,76px);letter-spacing:-.035em;line-height:1}
 .tn i{font-style:normal;color:#FFB021}
 .tt{font-family:var(--mono);font-size:clamp(9px,1.1vw,12px);letter-spacing:.16em;text-transform:uppercase;color:#A7ADA9;white-space:nowrap}
-@media(min-width:861px){.app:only-child{grid-template-columns:minmax(0,440px) 1fr;gap:clamp(40px,7vw,104px)}}
+@media(min-width:861px){.app{grid-template-columns:minmax(0,440px) 1fr;gap:clamp(40px,7vw,104px)}}
 @media(max-width:860px){.tile,.app img.icon{margin:0 auto;display:block}}
 .about{background:var(--soft)}
 .values{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--sandstone)}
