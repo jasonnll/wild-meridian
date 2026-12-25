@@ -219,7 +219,7 @@ def doc(title, sections):
 mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 page("privacy", "Privacy Policy | Wild Meridian", "How the Wild Meridian website handles information.", doc("Privacy Policy", [
  ("Scope", "This policy covers wildmeridianusa.com, run by Wild Meridian, LLC in Nashville, Tennessee. Each of our apps will publish its own privacy policy describing that app."),
- ("What this site collects", "This site has no accounts, forms, advertising or analytics scripts, and we do not set cookies."),
+ ("What this site collects", "This site has no accounts, advertising or analytics scripts, and we do not set cookies. The only form is the Bright &amp; Early waitlist. How we use those email addresses is covered in the <a href=\"/bright-and-early/privacy\">Bright &amp; Early privacy policy</a>."),
  ("Hosting", "The site is hosted by Netlify, which processes technical request data such as IP addresses to deliver and protect it."),
  ("Email", "If you email us, we receive your address and whatever you send, and use it to respond."),
  ("Questions", f"To ask about or delete information you have sent us, email {mail}.")]))
