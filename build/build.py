@@ -336,6 +336,6 @@ dt{font-family:var(--serif);font-size:28px;color:var(--pine)}
 ''')
 (out/"year.js").write_text("document.getElementById('y').textContent=new Date().getFullYear();\n")
 (out/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-(out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}/{p}</loc></url>" for p in ["","privacy","terms"]) + "</urlset>")
+(out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}/{p}</loc></url>" for p in ["","privacy","terms","bright-and-early/","bright-and-early/privacy"]) + "</urlset>")
 (out/"_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 (out.parent/"netlify.toml").write_text('[build]\n  publish = "site"\n')

@@ -5,6 +5,7 @@ Static one-page site for wildmeridianusa.com. Plain HTML/CSS, no framework. Host
 ## Layout
 - `site/` – generated output; this is what Netlify publishes (`netlify.toml`, no build command).
 - `build/build.py` – generates everything in `site/` (pages, CSS, brand SVGs, fonts).
+- `site/bright-and-early/` – the exception: hand-written microsite and privacy policy for the Bright & Early app, not generated. The app links to `/bright-and-early/privacy`, so keep that address working.
 - `build/assets/` – source images (TrueNote icon).
 - `build/check.py`, `build/dark.py` – Playwright checks: overflow, broken images, links, contrast, light/dark screenshots.
 
